@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>恒达科技|{% block title %}{% endblock%}</title>
+    <link href="{% static 'css2/home.css' %}" rel="stylesheet">
+    <link href="{% static 'css2/bootstrap.css' %}" rel="stylesheet">
+    <link href="{% static 'css2/style.css' %}" rel="stylesheet">
+{#    <link href="{% static 'css/bootstrap-grid.css'  %}" rel="stylesheet">#}
+{#    <link href="{% static 'css/bootstrap-reboot.css' %}" rel="stylesheet">#}
+    <script src="{% static 'js/jquery-3.7.1.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+{#    <script src="{% static 'js/jqthumb.min.js' %}"></script>#}
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="#">
+        <!-- 引入logo图片 -->
+        <img src="{% static 'img/logo.jpg' %}" alt=""/>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+                <a class="nav-link" href="{% url "home" %}">首页<span class="sr-only">(current)</span></a>
+            </li>
+            <!-- 公司简介下拉选项 -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                   aria-expanded="false">
+                    公司简介
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url "aboutApp:survey" %}">公司概况</a>
+                    <a class="dropdown-item" href="{% url "aboutApp:honor" %}">荣誉资质</a>
+                </div>
+            </li>
+            <!--  新闻动态下拉选项 -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                   aria-expanded="false">
+                    新闻动态
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url 'newsApp:news' 'company' %}">公司要闻</a>
+                    <a class="dropdown-item" href="{% url 'newsApp:news' 'industry' %}">行业新闻</a>
+                    <a class="dropdown-item" href="{% url 'newsApp:news' 'info' %}">通知公告</a>
+                </div>
+            </li>
+            <!--  科研基地-->
+            <li class="nav-item">
+                <a class="nav-link" href="{% url "scienceApp:science" %}">科研基地<span
+                        class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                   aria-expanded="false">
+                    产品中心
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url 'productsApp:products' 'robot' %}">家用机器人</a>
+                    <a class="dropdown-item" href="{% url 'productsApp:products' 'monitor' %}">智能监控</a>
+                    <a class="dropdown-item" href="{% url 'productsApp:products' 'face' %}">人脸识别解决方案</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">人才招聘<span class="sr-only">(current)</span></a>
+            </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    <img src="{% static 'img/user.png' %}" alt="头像" style="width: 25px; height: 25px;">
+                    <span>Admin</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">注册<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">登录<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#"><i class="icon-search"></i> 搜索</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#"><i class="icon-question"></i> 帮助</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+
+    <!-- 主体内容部分 : 设置成动态的内容-->
+    {% block content %}
+    {% endblock  %}
+
+
+
+    <!-- 网页尾部-->
+    <div class="web-footer">
+        <!--站点地图-->
+        <div class="row" id="map-footer">
+            <div class="col-md-2">
+                <dl>
+                    <dt>
+                        <a href="{% url 'home' %}">首页</a>
+                    </dt>
+                </dl>
+            </div>
+            <div class="col-md-2">
+                <dl>
+                    <dt>公司简介</dt>
+                    <dd><a href="{% url 'aboutApp:survey' %}">企业概况</a></dd>
+                    <dd><a href="{% url 'aboutApp:honor' %}">荣誉资质</a></dd>
+                </dl>
+            </div>
+
+            <div class="col-md-2">
+                <dl>
+                    <dt>产品中心</dt>
+                    <dd><a href="{% url 'productsApp:products' 'robot' %}">家用机器人</a></dd>
+                    <dd><a href="{% url 'productsApp:products' 'monitor' %}">智能监控</a></dd>
+                    <dd><a href="{% url 'productsApp:products' 'face' %}">人脸识别解决方案</a></dd>
+                </dl>
+            </div>
+            <div class="col-md-2">
+                <dl>
+                    <dt>服务支持</dt>
+                    <dd><a href="{% url 'serviceApp:download' %}">资料下载</a></dd>
+                    <dd><a href="{% url 'serviceApp:platform' %}">人脸识别开放平台</a></dd>
+                </dl>
+            </div>
+         <div class="col-md-2">
+                <dl>
+                    <dt>服务支持</dt>
+                    <dd><a href="{% url 'serviceApp:download' %}"><b>资料下载</b></a></dd>
+                    <dd><a href="{% url 'serviceApp:platform' %}">人脸识别开放平台</a></dd>
+                </dl>
+            </div>
+            <div class="col-md-2">
+                <dl>
+                    <dt>人才招聘</dt>
+                    <dd><a href="#">欢迎咨询</a></dd>
+                    <dd><a href="#">加入恒达</a></dd>
+                </dl>
+            </div>
+            <div class="col-md-2" id="wx">
+                <p>扫描二维码，关注我们</p>
+                <img class="qrimg" src="{% static 'img/qr.png' %}" alt="wx">
+                <p>客服热线：<b style="font-size:20px">400 111 2222</b></p>
+            </div>
+        </div>
+        <!--版权-->
+        <div class="row" id="patent-footer">
+            <p>@ 2019 Python Web 企业门户 版权所有 | 苏 ICP 备 19006378 号</p>
+        </div>
+    </div>
+    <script>
+  //处理缩略图
+  function DrawImage(hotimg) {
+    $(hotimg).jqthumb({
+      width: '100%', // 宽度
+      height: '220px', // 高度
+      zoom: '1', // 缩放比例
+      method: 'auto' // 提交方法，用于不同的浏览器环境，默认为‘auto’
+    });
+  }
+</script>
+
+  
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+产品介绍 - {{ productName }} {% endblock %}
+
+
+{% block content %}
+    <style>
+    /*
+  通用样式：
+  这些样式用于页面整体布局和基本元素。
+*/
+.container {
+  /* 使用 Bootstrap 的容器类来控制页面宽度 */
+}
+
+.row {
+  /* 使用 Bootstrap 的行类来创建水平布局 */
+  margin-top: 20px; /* 添加顶部外边距以增加间距 */
+}
+
+.col-md-3,
+.col-md-9,
+.col-md-4 {
+  /*
+    使用 Bootstrap 的列类来控制每列的宽度
+    col-md-* 表示在中等屏幕尺寸下 (>= 992px) 占据的列数
+  */
+}
+
+h2 {
+  /* 设置标题样式 */
+  font-size: 24px; /* 设置字体大小 */
+  font-weight: bold; /* 设置字体粗细 */
+}
+
+a {
+  /* 设置链接样式 */
+  color: #007bff; /* 设置链接颜色 */
+  text-decoration: none; /* 去除链接下划线 */
+}
+
+a:hover {
+  /* 设置链接悬停样式 */
+  color: #0056b3; /* 设置悬停时的链接颜色 */
+  text-decoration: underline; /* 悬停时添加下划线 */
+}
+
+img {
+  /* 设置图片样式 */
+  max-width: 100%; /* 设置图片最大宽度 */
+  height: auto; /* 设置图片高度自动 */
+}
+
+/*
+  产品列表样式：
+  这些样式用于左侧的产品类别列表。
+*/
+.model-list .list-group {
+  /* 设置列表组样式 */
+  list-style: none; /* 去除列表项默认样式 */
+  padding: 0; /* 去除列表默认内边距 */
+  margin: 0; /* 去除列表默认外边距 */
+}
+
+.model-list .list-group-item {
+  /* 设置列表项样式 */
+  border: none; /* 去除边框 */
+  border-bottom: 1px solid #eee; /* 添加底部边框 */
+}
+
+.model-list .list-group-item.active {
+  /* 设置活动列表项样式 */
+  background-color: #f5f5f5; /* 设置背景颜色 */
+}
+
+.model-list .list-group-item a {
+  /* 设置列表项链接样式 */
+  color: #333; /* 设置链接颜色 */
+  display: block; /* 将链接设置为块级元素 */
+  padding: 10px 15px; /* 添加内边距 */
+}
+
+/*
+  产品详情样式：
+  这些样式用于右侧的产品详情展示区域。
+*/
+.model-details-title {
+  /* 设置产品详情标题样式 */
+  margin-bottom: 20px; /* 添加底部外边距 */
+}
+
+.model-details-title h2 {
+  /* 设置产品详情标题样式 */
+  border-bottom: 2px solid #007bff; /* 添加底部边框 */
+  padding-bottom: 10px; /* 添加底部内边距 */
+  margin-bottom: 0; /* 去除底部外边距 */
+}
+
+.product-item {
+  /* 设置单个产品项样式 */
+  margin-bottom: 20px; /* 添加底部外边距 */
+}
+
+.product-item .thumbnail {
+  /* 设置产品图片缩略图样式 */
+  border: 1px solid #ddd; /* 添加边框 */
+  padding: 0; /* 去除内边距 */
+  transition: box-shadow 0.3s; /* 添加过渡效果 */
+}
+
+.product-item .thumbnail:hover {
+  /* 设置产品图片缩略图悬停样式 */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 添加阴影效果 */
+}
+
+.product-item .thumbnail img {
+  /* 设置产品图片样式 */
+  width: 100%; /* 设置图片宽度 */
+  height: 200px; /* 设置图片高度 */
+  object-fit: cover; /* 设置图片缩放方式 */
+}
+
+.product-item .caption {
+  /* 设置产品标题和描述样式 */
+  padding: 10px; /* 添加内边距 */
+}
+
+/*
+  分页样式：
+  这些样式用于页面底部的分页导航。
+*/
+.paging {
+  /* 设置分页容器样式 */
+  margin-top: 20px; /* 添加顶部外边距 */
+  text-align: center; /* 设置文本居中 */
+}
+
+.pagination {
+  /* 设置分页列表样式 */
+  display: inline-block; /* 将列表设置为行内块级元素 */
+}
+
+.pagination li {
+  /* 设置分页列表项样式 */
+  display: inline-block; /* 将列表项设置为行内块级元素 */
+  margin: 0 5px; /* 添加左右外边距 */
+}
+
+.pagination li a {
+  /* 设置分页链接样式 */
+  color: #333; /* 设置链接颜色 */
+  padding: 5px 10px; /* 添加内边距 */
+  border: 1px solid #ddd; /* 添加边框 */
+  border-radius: 3px; /* 设置圆角边框 */
+}
+
+.pagination li.active a {
+  /* 设置活动分页链接样式 */
+  background-color: #007bff; /* 设置背景颜色 */
+  color: #fff; /* 设置文本颜色 */
+  border-color: #007bff; /* 设置边框颜色 */
+}
+
+.pagination li.disabled a {
+  /* 设置禁用分页链接样式 */
+  color: #666; /* 设置文本颜色 */
+  cursor: not-allowed; /* 设置鼠标样式 */
+}
+    </style>
+<div class="container">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="model-list">
+        <ul class="list-group">
+          <li class="list-group-item {% if productName == '家用机器人' %}active{% endif %}">
+            <a href="{% url 'productsApp:products' 'robot' %}">家用机器人</a>
+          </li>
+          <li class="list-group-item {% if productName == '家用监控' %}active{% endif %}">
+            <a href="{% url 'productsApp:products' 'monitor' %}">家用监控</a>
+          </li>
+          <li class="list-group-item {% if productName == '人脸识别解决方案' %}active{% endif %}">
+            <a href="{% url 'productsApp:products' 'face' %}">人脸识别解决方案</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-9">
+      <div class="model-details-title">
+        <h2>{{ productName }}</h2>
+      </div>
+
+      <div class="model-details row">
+        {% for product in productList %}
+        <div class="col-md-4 product-item">
+          <a href="{% url 'productsApp:productDetail' product.id %}" class="thumbnail">
+            {% for img in product.productImgs.all %}
+              {% if forloop.first %}
+                <img class="img-responsive" src="{{ img.photo.url }}" alt="{{ product.title }}">
+              {% endif %}
+            {% endfor %}
+            <div class="caption">
+              <h3>{{ product.title|truncatechars:"20" }}</h3>
+              <p>{{ product.description|truncatechars:"80"|linebreaks }}</p>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if pageData %}
+      <div class="paging text-center">
+        <ul id="pages" class="pagination pagination-sm pagination-xs">
+          {% if pageData.has_previous %}
+          <li><a href="?page={{ pageData.previous_page_number }}">«</a></li>
+          {% else %}
+          <li class="disabled"><span>«</span></li>
+          {% endif %}
+
+          {% for i in pageData.paginator.page_range %}
+          {% if pageData.number == i %}
+          <li class="active"><span>{{ i }}</span></li>
+          {% else %}
+          <li><a href="?page={{ i }}">{{ i }}</a></li>
+          {% endif %}
+          {% endfor %}
+
+          {% if pageData.has_next %}
+          <li><a href="?page={{ pageData.next_page_number }}">»</a></li>
+          {% else %}
+          <li class="disabled"><span>》</span></li>
+          {% endif %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

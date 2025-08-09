@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+首页
+{% endblock %}
+{% block content %}
+<!--广告横幅-->
+
+  <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background-color: #f0f0f0;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        main {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .section-left, .section-right {
+            width: 48%;
+        }
+
+        .panel {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .notice-list, .contact-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notice-list li, .contact-list li {
+            margin-bottom: 10px;
+        }
+
+        .img-responsive {
+            width: 100%;
+            height: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .news-carousel, .product-carousel {
+            position: relative;
+            height: 200px;
+            margin-bottom: 15px;
+        }
+
+        .carousel-inner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .news-carousel .carousel-control {
+            left: 10px;
+        }
+
+        .news-carousel .carousel-control.next {
+            right: 10px;
+        }
+
+        .product-carousel .carousel-control {
+            left: 10px;
+        }
+
+        .product-carousel .carousel-control.next {
+            right: 10px;
+        }
+
+        .news-carousel:hover .carousel-control,
+        .product-carousel:hover .carousel-control {
+            opacity: 1;
+        }
+
+        .news-list, .product-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li, .product-list li {
+            margin-bottom: 10px;
+        }
+
+        .news-list li a, .product-list li a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .news-list li a:hover, .product-list li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive styles */
+        @media screen and (max-width: 768px) {
+            main {
+                display: block;
+            }
+
+            .section-left, .section-right {
+                width: 100%;
+            }
+        }
+    </style>
+
+
+
+<header>
+        <div class="container">
+            <h1>恒达科技</h1>
+            <p>专注于社会公共安全领域的人脸识别产品</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section-left">
+            <div class="panel">
+                <h2 class="section-title">通知公告</h2>
+                <ul class="notice-list">
+                    <li>2023-10-26：恒达科技荣获“最佳人脸识别技术奖”</li>
+                    <li>2023-10-20：恒达科技与某某公司达成战略合作</li>
+                    <li>2023-10-15：恒达科技新产品发布会圆满成功</li>
+                </ul>
+                <a href="#" class="btn more-btn">更多</a>
+            </div>
+
+            <div class="panel">
+                <h2 class="section-title">科研基地</h2>
+                <a href="#">
+                    <img src="{% static 'img/ky.jpg' %}" alt="科研基地图片" class="img-responsive">
+                </a>
+                <p>恒达科研基地分为计算机视觉、机器人和视觉深度学习三个事业部，共拥有高级研发人员近30名，以各领域高级工程师和知名院校博士为主体的多层次研发梯队。当前，科研基地优秀的技术团队已为恒达在人脸识别、物联网平台搭建、机器人导航等领域打下了坚实基础。</p>
+            </div>
+
+            <div class="panel">
+                <h2 class="section-title">联系我们</h2>
+                <ul class="contact-list">
+                    <li>业务质询一：111-XXXXXX</li>
+                    <li>业务质询二：222-XXXXXX</li>
+                    <li>咨询电话：0111-XXXXXX</li>
+                    <li>企业传真：0222-XXXXXX</li>
+                    <li>地址：某某某新区某某大道1号</li>
+                    <li>邮编：XXXXXX</li>
+                    <li>网址：<a href="http://python3web.com">http://python3web.com</a></li>
+                </ul>
+                <a href="#" class="btn more-btn">详情</a>
+            </div>
+        </section>
+
+        <section class="section-right">
+            <div class="panel">
+                <h2 class="section-title">新闻动态</h2>
+                <div class="news-carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" style="background-image: url('https://source.unsplash.com/random/1600x900?news')">
+                            <div class="carousel-caption">
+                                <h3>恒达科技参与某某项目建设</h3>
+                                <p>恒达科技为该项目提供了人脸识别技术支持，助力项目顺利完成。</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item" style="background-image: url('https://source.unsplash.com/random/1600x900?technology')">
+                            <div class="carousel-caption">
+                                <h3>恒达科技发布最新人脸识别算法</h3>
+                                <p>新算法在识别精度和速度上取得了重大突破。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="carousel-control prev" role="button" data-slide="prev">
+                        <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                    <a href="#" class="carousel-control next" role="button" data-slide="next">
+                        <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                        <span class="sr-only">Next</span>
+                    </a>
+                </div>
+                <ul class="news-list">
+                    <li><a href="#">恒达科技参与某某项目建设</a></li>
+                    <li><a href="#">恒达科技发布最新人脸识别算法</a></li>
+                    <li><a href="#">恒达科技与某某公司达成战略合作</a></li>
+                </ul>
+                <a href="#" class="btn more-btn">更多</a>
+            </div>
+
+            <div class="panel">
+                <h2 class="section-title">产品中心</h2>
+                <div class="product-carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" style="background-image: url('https://source.unsplash.com/random/1600x900?product')">
+                            <div class="carousel-caption">
+                                <h3>人脸识别门禁系统</h3>
+                                <p>提供高效安全的人员进出管理解决方案。</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item" style="background-image: url('https://source.unsplash.com/random/1600x900?security')">
+                            <div class="carousel-caption">
+                                <h3>人脸识别考勤系统</h3>
+                                <p>帮助企业实现自动化考勤管理，提高效率。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="carousel-control prev" role="button" data-slide="prev">
+                        <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                    <a href="#" class="carousel-control next" role="button" data-slide="next">
+                        <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                        <span class="sr-only">Next</span>
+                    </a>
+                </div>
+                <ul class="product-list">
+                    <li><a href="#">人脸识别门禁系统</a></li>
+                    <li><a href="#">人脸识别考勤系统</a></li>
+                    <li><a href="#">人脸识别身份验证系统</a></li>
+                </ul>
+                <a href="#" class="btn more-btn">更多</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 模拟新闻轮播
+        const newsCarousel = document.querySelector('.news-carousel');
+        const newsItems = newsCarousel.querySelectorAll('.carousel-item');
+        let currentNewsIndex = 0;
+
+        function nextNews() {
+            newsItems[currentNewsIndex].classList.remove('active');
+            currentNewsIndex = (currentNewsIndex + 1) % newsItems.length;
+            newsItems[currentNewsIndex].classList.add('active');
+        }
+
+        setInterval(nextNews, 3000);
+
+        // 模拟产品轮播
+        const productCarousel = document.querySelector('.product-carousel');
+        const productItems = productCarousel.querySelectorAll('.carousel-item');
+        let currentProductIndex = 0;
+
+        function nextProduct() {
+            productItems[currentProductIndex].classList.remove('active');
+            currentProductIndex = (currentProductIndex + 1) % productItems.length;
+            productItems[currentProductIndex].classList.add('active');
+        }
+
+        setInterval(nextProduct, 3000);
+    </script>
+{% endblock %}

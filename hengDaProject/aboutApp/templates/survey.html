@@ -1,0 +1,203 @@
+<!-- 公司概况页面 -->
+<!-- 继承模板页面-->
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block title %}
+    公司概况
+{% endblock %}
+
+
+{% block content %}
+        <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .section-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #007bff;
+            text-align: center;
+        }
+
+        .intro-content {
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .intro-content p {
+            margin-bottom: 15px;
+        }
+
+        .section-image {
+            margin-bottom: 20px;
+        }
+
+        .section-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .section-image img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-text {
+            text-align: left;
+        }
+
+        .section-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .section-text p {
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive styles */
+        @media screen and (max-width: 768px) {
+            .section-container {
+                padding: 10px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-image img {
+                width: 100%;
+                height: auto;
+            }
+
+            .section-text {
+                text-align: center;
+            }
+        }
+    </style>
+<!-- 广告横幅 -->
+<header>
+        <div class="container">
+            <h1>恒达科技</h1>
+            <p>专注于社会公共安全领域的人脸识别产品</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-container">
+            <h2 class="section-title">公司简介</h2>
+            <div class="intro-content">
+                <p>恒达科技是一家专注于社会公共安全领域的人脸识别技术研发和应用的科技公司。我们拥有一支经验丰富的研发团队，并与国内外知名高校和科研机构保持着紧密合作关系。</p>
+                <p>我们致力于为客户提供安全可靠、高效便捷的人脸识别解决方案，涵盖智慧城市、智慧安防、智慧交通、智慧金融等多个领域。</p>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <h2 class="section-title">核心优势</h2>
+            <div class="section-image">
+                <img src="{% static 'img/about3.jpg' %}" alt="核心优势图片">
+            </div>
+            <div class="section-text">
+                <h3>强大的技术实力</h3>
+                <p>我们拥有自主研发的核心算法，在人脸识别精度、速度和稳定性方面处于行业领先水平。我们的产品已通过多项权威机构认证，并获得用户广泛认可。</p>
+                <h3>丰富的应用经验</h3>
+                <p>我们拥有丰富的项目实施经验，已成功为多家客户提供人脸识别解决方案，并帮助客户提升了安全效率和用户体验。</p>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <h2 class="section-title">联系我们</h2>
+            <div class="intro-content">
+                <p>地址：某某某新区某某大道1号</p>
+                <p>电话：0111-XXXXXX</p>
+                <p>邮箱：info@hengda.com</p>
+                <a href="#" class="btn">了解更多</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 模拟图片悬停动画
+        const images = document.querySelectorAll('.section-image img');
+
+        images.forEach(image => {
+            image.addEventListener('mouseover', () => {
+                image.style.transform = 'scale(1.1)';
+                image.style.boxShadow = '0 6px 15px rgba(0, 0, 0, 0.3)';
+            });
+
+            image.addEventListener('mouseout', () => {
+                image.style.transform = 'scale(1)';
+                image.style.boxShadow = '0 2px 5px rgba(0, 0, 0, 0.1)';
+            });
+        });
+
+        // 模拟按钮点击动画
+        const buttons = document.querySelectorAll('.btn');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                button.style.backgroundColor = '#004080';
+                setTimeout(() => {
+                    button.style.backgroundColor = '#007bff';
+                }, 200);
+            });
+        });
+    </script>
+{% endblock  %} 

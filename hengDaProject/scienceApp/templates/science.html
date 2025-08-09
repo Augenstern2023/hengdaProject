@@ -1,0 +1,170 @@
+<!-- 继承了base.html模板页面 -->
+{% extends "base.html" %}
+
+{% load static %}
+
+<!-- 填充标题 -->
+{% block title %}
+
+    科研基地
+
+{% endblock  %}
+
+
+<!-- 填充主体内容 -->
+{% block content  %}
+<style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background-image: url('{% static 'img/science.jpg'%}'); /* 替换为实际图片路径 */
+            background-size: cover;
+            background-position: center;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .header h1 {
+            font-size: 4em;
+            margin-bottom: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .model-details-title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .model-details {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .model-details p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .model-details img {
+            width: 100%;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .research-direction {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-gap: 30px;
+        }
+
+        .direction-item {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .direction-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .direction-item h5 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        /* 动态效果 - 文字闪烁 */
+        .header h1 span {
+            animation: blink 1.5s linear infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media screen and (max-width: 768px) {
+            .header h1 {
+                font-size: 3em;
+            }
+
+            .research-direction {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+
+   <!-- 广告横幅 -->
+    <header class="header">
+        <h1>科研基地 <span>-</span> 探索未来</h1>
+    </header>
+
+    <div class="container">
+        <div class="model-details-title">
+            科研基地介绍
+        </div>
+
+        <div class="model-details">
+            <p>
+                近二十年来，恒达致力打造“志存高远，一诺千钧”的企业文化，不断吸纳和培养人工智能高精尖人才，
+                逐步形成了一支技术过硬、乐于钻研、勇于创新的核心技术团队。目前，恒达科研基地分为计算机视觉、
+                机器人和视觉深度学习三个事业部，已为恒达在人脸识别、物联网平台搭建、机器人导航等高新算法
+                和模型研究领域打下了坚实基础。未来，恒达将继续坚定不移地投入科研，持续做好团队结构优化
+                和技术创新升级，力争实现引领全球人工智能发展的未来愿景。
+            </p>
+            <img class="img-responsive" src="{% static 'img/kyjd.jpg' %}" alt="科研基地图片">
+
+            <div class="research-direction">
+                <div class="direction-item">
+                    <h5>机器人导航：</h5>
+                    <p>
+                        多传感器路径规划、物联网一体化平台、远程人机交互、强化学习控制。
+                    </p>
+                </div>
+
+                <div class="direction-item">
+                    <h5>人体行为识别：</h5>
+                    <p>
+                        单用户行为识别、人体骨骼大数据分析、鲁棒特征抽取、多用户行为识别。
+                    </p>
+                </div>
+
+                <div class="direction-item">
+                    <h5>人脸属性识别：</h5>
+                    <p>
+                        人脸检测、属性分析、行人再识别。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+{% endblock %}
+
+    
+
+
